@@ -1,7 +1,7 @@
 # 🌍 Mapa světových statistik
 
 Interaktivní webová mapa světa postavená na **Nuxt 3**. Vyber statistiku, klikni na zemi
-a ostatní země se obarví **zeleně** (lepší) nebo **červeně** (horší) podle porovnání
+a ostatní země se obarví **modře** (lepší) nebo **oranžově** (horší) podle porovnání
 s vybranou zemí. Součástí je časová osa, žebříček zemí a graf vývoje v čase.
 Přepínačem v liště lze zvolit mezi režimem **Svět** a **Evropa** (s přesnějšími daty z Eurostatu).
 
@@ -16,7 +16,8 @@ Přepínačem v liště lze zvolit mezi režimem **Svět** a **Evropa** (s přes
 - **Obarvení lepší/horší** se správnou sémantikou i pro metriky, kde je nižší lepší
   (inflace, nezaměstnanost, kojenecká úmrtnost, Gini, CO₂); **divergentní gradient** v legendě
   (intenzita barvy = velikost rozdílu) a plynulé přebarvení při změnách
-- **Obarvení podle hodnoty** i bez vybrané země – škála zelená→červená podle absolutní hodnoty;
+- **Obarvení podle hodnoty** i bez vybrané země – škála modrá→oranžová podle absolutní hodnoty
+  (barvoslepě bezpečná dvojice místo zelená/červená);
   po výběru země se mapa přebarví na porovnání vůči ní (křížkem v panelu lze výběr zrušit)
 - **Upozornění na chybějící data** – když vybraná země nemá pro statistiku/rok data, panel to vysvětlí
   a nabídne skok na nejbližší rok s daty (místo „prázdné" šedé mapy)
@@ -48,9 +49,10 @@ Přepínačem v liště lze zvolit mezi režimem **Svět** a **Evropa** (s přes
   inflace HICP, nezaměstnanost, růst HDP) a přidává evropské statistiky navíc (minimální mzda,
   ohrožení chudobou). Eurostat používá v dimenzi `geo` 2místné kódy (s výjimkami `EL`=Řecko,
   `UK`=GBR), které se v `useEurostat.ts` překládají na ISO-3; agregáty (EU27 ap.) se přeskakují.
-- **[world.geo.json](https://github.com/johan/world.geo.json)** – obrysy zemí
-  (feature `id` = ISO-3166 alpha-3, podle kterého se spojují data s mapou).
-- **Mapové dlaždice** – CARTO / OpenStreetMap.
+- **[Natural Earth](https://www.naturalearthdata.com/)** 1:50m – obrysy zemí v `public/countries.geo.json`
+  (feature `id` = ISO-3166 alpha-3 jako u World Bank, podle kterého se spojují data s mapou).
+  Soubor se generuje skriptem `scripts/build-countries-geojson.py` (návod v jeho hlavičce).
+- **Mapové dlaždice** – Esri World Light/Dark Gray Canvas (bez API klíče; CARTO basemaps klíč od 2026 vyžadují).
 - **Průměrná mzda** – orientační statický odhad v `public/avg-wage.json`
   (čistá měsíční mzda v USD), protože World Bank tuto metriku přímo nemá.
 
@@ -117,12 +119,13 @@ world-stats-map/
 │   ├── WorldMap.client.vue       # orchestrátor layoutu + hostuje mapu
 │   ├── AppHeader.vue             # horní lišta (přepínač Svět/Evropa, výběr statistiky, hledání, téma, sdílení)
 │   ├── CountrySearch.vue         # vyhledávání země v liště
-│   ├── IndicatorSelect.vue       # znovupoužitelný <select> statistik
+│   ├── IndicatorPicker.vue       # výběr statistiky v liště (vyhledávání, kategorie, klávesnice)
+│   ├── IndicatorSelect.vue       # jednoduchý <select> statistik (v modálních oknech)
 │   ├── YearSlider.vue            # posuvník roku + přehrávání času
-│   ├── InfoPanel.vue             # boční / spodní panel (ref. země, legenda, žebříček)
-│   ├── MapLegend.vue             # legenda vč. divergentního gradientu
+│   ├── InfoPanel.vue             # boční / spodní panel se záložkami Detail / Žebříček
+│   ├── MapLegend.vue             # legenda (plovoucí karta na mapě, na mobilu v panelu)
 │   ├── RankingPanel.vue          # žebříček + hledání + filtr kontinentu + CSV
-│   ├── CountryDisclaimer.vue
+│   ├── CountryDisclaimer.vue     # zdroje dat (patička panelu)
 │   ├── ChartModal.vue            # okno s grafem (osy, medián, porovnání, export)
 │   └── TimeSeriesChart.vue       # čisté SVG vykreslení grafu + crosshair
 ├── composables/
@@ -157,7 +160,7 @@ Stačí přidat položku do pole `INDICATORS` v `composables/useIndicators.ts`:
   group: 'Ekonomika',            // kategorie v rozbalovacím menu
   label: 'Název statistiky',
   unit: 'jednotka',
-  higherIsBetter: true,          // false = nižší hodnota je lepší (zelená)
+  higherIsBetter: true,          // false = nižší hodnota je lepší (modrá)
   source: 'worldbank',
   code: 'NY.GDP.MKTP.CD',        // kód indikátoru World Bank
   decimals: 1,

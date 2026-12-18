@@ -32,7 +32,7 @@ export default defineNuxtConfig({
           content:
             'Interaktivní mapa světa – vyber statistiku, klikni na zemi a porovnej ostatní země.',
         },
-        { name: 'theme-color', content: '#0f172a' },
+        { name: 'theme-color', content: '#ffffff' },
         { property: 'og:title', content: 'Mapa světových statistik' },
         { property: 'og:type', content: 'website' },
         {

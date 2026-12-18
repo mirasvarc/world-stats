@@ -13,21 +13,29 @@ export interface LeafletStyle {
   weight: number
 }
 
+// Modrá = lepší, oranžová = horší (barvoslepě bezpečná dvojice).
+// Vybraná země je neutrální (tmavá / ve tmavém režimu světlá), aby se nepletla se škálou.
 export const COLORS = {
-  selected: '#2563eb',
-  selectedStroke: '#1e3a8a',
-  better: '#22c55e',
-  worse: '#ef4444',
-  noData: '#d4d4d8',
-  neutral: '#94a3b8',
-  stroke: '#fff',
+  better: '#1d5ea8',
+  worse: '#c2560c',
+  neutral: '#9ca3af',
+}
+
+const THEME = {
+  light: { stroke: '#ffffff', noData: '#d1d5db', selected: '#111827', selectedStroke: '#111827', hover: '#111827' },
+  dark: { stroke: '#1f2430', noData: '#3a404c', selected: '#f9fafb', selectedStroke: '#f9fafb', hover: '#f9fafb' },
+}
+
+/** Barvy závislé na tématu (obrys zemí, bez dat, vybraná země, hover). */
+export function themeColors(dark: boolean) {
+  return dark ? THEME.dark : THEME.light
 }
 
 export function useColorScale() {
   const s = useWorldStats()
   const { ranking } = useRanking()
 
-  // Mapa iso3 → barva podle pořadí v aktuálním roce (#1 = zelená … poslední = červená).
+  // Mapa iso3 → barva podle pořadí v aktuálním roce (#1 = modrá … poslední = oranžová).
   // Pořadí už respektuje `higherIsBetter`, takže „dobrost" plyne přímo z ranku.
   const valueColors = computed(() => {
     const rows = ranking.value
@@ -41,40 +49,41 @@ export function useColorScale() {
   })
 
   function styleFor(iso3: string): LeafletStyle {
+    const C = themeColors(s.darkMode.value)
     // V režimu Evropa jsou mimoevropské země ztlumené (mimo zájem).
     if (s.region.value === 'europe' && !isEuropean(iso3)) {
-      return { fillColor: COLORS.noData, fillOpacity: 0.12, color: COLORS.stroke, weight: 0.5 }
+      return { fillColor: C.noData, fillOpacity: 0.25, color: C.stroke, weight: 0.5 }
     }
 
     const eff = s.effectiveValue(iso3)
 
     if (eff == null) {
-      return { fillColor: COLORS.noData, fillOpacity: 0.6, color: COLORS.stroke, weight: 1 }
+      return { fillColor: C.noData, fillOpacity: 0.75, color: C.stroke, weight: 0.8 }
     }
     if (!s.referenceValue.value) {
       // Bez reference: obarvit podle absolutní hodnoty (choropleth).
       return {
         fillColor: valueColors.value.get(iso3) ?? COLORS.neutral,
-        fillOpacity: 0.7,
-        color: COLORS.stroke,
-        weight: 1,
+        fillOpacity: 0.88,
+        color: C.stroke,
+        weight: 0.8,
       }
     }
     if (iso3 === s.selectedIso3.value) {
-      return { fillColor: COLORS.selected, fillOpacity: 0.95, color: COLORS.selectedStroke, weight: 2 }
+      return { fillColor: C.selected, fillOpacity: 0.95, color: C.selectedStroke, weight: 1.5 }
     }
 
     const threshold = s.referenceValue.value.value
     const diff = eff.value - threshold
     const better = s.currentIndicator.value.higherIsBetter ? diff > 0 : diff < 0
     const rel = Math.min(Math.abs(diff) / (Math.abs(threshold) || 1), 1)
-    const fillOpacity = 0.35 + 0.55 * rel
+    const fillOpacity = 0.3 + 0.62 * rel
 
     return {
       fillColor: better ? COLORS.better : COLORS.worse,
       fillOpacity,
-      color: COLORS.stroke,
-      weight: 1,
+      color: C.stroke,
+      weight: 0.8,
     }
   }
 

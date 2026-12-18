@@ -75,6 +75,7 @@ const cross = computed(() => {
         :y2="t.y"
         stroke="#e2e8f0"
         stroke-width="1"
+        class="grid-line"
       />
       <text
         v-for="(t, i) in chart.yticks"
@@ -172,6 +173,8 @@ const cross = computed(() => {
 <style scoped>
 .chart-svg { width: 100%; height: auto; display: block; cursor: crosshair; }
 .axis-label { font-size: 11px; fill: var(--text-muted); }
+/* v aplikaci barva mřížky podle tématu (export používá atribut stroke) */
+.grid-line { stroke: var(--border); }
 .tip-year { font-size: 11px; font-weight: 700; fill: #fff; }
 .tip-line { font-size: 10.5px; fill: #e2e8f0; }
 </style>

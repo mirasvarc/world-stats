@@ -3,7 +3,7 @@
 // Přidání další statistiky = přidat položku do INDICATORS. U World Bank stačí
 // vyplnit `code` (kód indikátoru, viz https://data.worldbank.org/indicator),
 // u statického datasetu `file` (cesta do /public). `higherIsBetter` určuje,
-// zda vyšší hodnota znamená „lepší" (zelená) – u inflace, nezaměstnanosti apod. je false.
+// zda vyšší hodnota znamená „lepší" (modrá) – u inflace, nezaměstnanosti apod. je false.
 
 export type Region = 'world' | 'europe'
 
@@ -12,7 +12,7 @@ export interface Indicator {
   label: string
   unit: string
   group: string
-  /** true = vyšší hodnota je „lepší" (zelená); false = nižší je lepší (např. inflace) */
+  /** true = vyšší hodnota je „lepší" (modrá); false = nižší je lepší (např. inflace) */
   higherIsBetter: boolean
   source: 'worldbank' | 'static' | 'eurostat'
   /** kód World Bank indikátoru (pro source === 'worldbank') */

@@ -23,12 +23,29 @@ function cleanAggregate(v: string | undefined | null): string | null {
   return v
 }
 
+/**
+ * World Bank občas pro konkrétní URL vrací z cache 502 (bez CORS hlavičky), a to jen pro
+ * jednu variantu velikosti písmen kódu (např. KWT selže, kwt projde – u jiných zemí naopak).
+ * Zkusíme proto obě varianty.
+ */
+async function fetchCountryJson(iso3: string): Promise<unknown> {
+  let lastErr: unknown = null
+  for (const code of [iso3.toUpperCase(), iso3.toLowerCase()]) {
+    try {
+      const r = await fetch(`https://api.worldbank.org/v2/country/${code}?format=json`)
+      if (r.ok) return await r.json()
+      lastErr = new Error(`HTTP ${r.status}`)
+    } catch (e) {
+      lastErr = e
+    }
+  }
+  throw lastErr
+}
+
 async function fetchMeta(iso3: string): Promise<CountryMeta | null> {
   if (cache.has(iso3)) return cache.get(iso3)!
   try {
-    const json = await fetch(`https://api.worldbank.org/v2/country/${iso3}?format=json`).then(
-      (r) => r.json()
-    )
+    const json = await fetchCountryJson(iso3)
     const d = Array.isArray(json) && json[1] && json[1][0]
     if (!d || !d.iso2Code) {
       cache.set(iso3, null)

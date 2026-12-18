@@ -76,7 +76,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               <span class="ind-unit">[{{ indUnit }}]</span>
             </div>
           </div>
-          <button class="modal-close" :title="t('chart.close')" @click="closeChart()">✕</button>
+          <button class="ui-icon-btn bordered modal-close" :title="t('chart.close')" :aria-label="t('chart.close')" @click="closeChart()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
 
         <div v-if="!ready" class="modal-empty">{{ t('panel.loading') }}</div>
@@ -118,8 +118,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </div>
 
             <div class="export-grp">
-              <button :title="t('chart.pngTitle')" @click="onExportPng">⬇ PNG</button>
-              <button :title="t('chart.svgTitle')" @click="onExportSvg">SVG</button>
+              <button :title="t('chart.pngTitle')" @click="onExportPng"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" /></svg> PNG</button>
+              <button :title="t('chart.svgTitle')" @click="onExportSvg"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" /></svg> SVG</button>
             </div>
           </div>
 
@@ -177,7 +177,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(10, 12, 16, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,11 +189,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   color: var(--text);
   border-radius: 14px;
   box-shadow: var(--shadow-modal);
+  border: 1px solid var(--border);
   width: min(760px, 96vw);
   max-height: 92vh;
   overflow-y: auto;
   padding: 1.2rem 1.4rem 1.4rem;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 .modal-head {
   display: flex;
@@ -222,18 +222,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 .ind-unit { color: var(--text-muted); font-weight: 400; font-size: 0.85rem; }
-.modal-close {
-  border: none;
-  background: var(--surface-3);
-  color: var(--text-2);
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 1rem;
-  flex: 0 0 auto;
-}
-.modal-close:hover { background: var(--border); }
+.modal-close { flex: 0 0 auto; }
 .modal-empty { color: var(--text-3); padding: 2rem 0.5rem; text-align: center; }
 .modal-toolbar {
   display: flex;
@@ -249,12 +238,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background: var(--surface);
   color: var(--text-2);
   font-size: 0.82rem;
-  padding: 0.3rem 0.7rem;
+  height: 32px;
+  padding: 0 0.75rem;
   cursor: pointer;
 }
 .scale-toggle button:first-of-type { border-radius: 7px 0 0 7px; }
 .scale-toggle button:last-of-type { border-radius: 0 7px 7px 0; border-left: none; }
-.scale-toggle button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.scale-toggle button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .scale-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
 .median-toggle {
   display: inline-flex;
@@ -264,36 +254,42 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background: var(--surface);
   color: var(--text-3);
   font-size: 0.82rem;
-  padding: 0.3rem 0.7rem;
+  height: 32px;
+  padding: 0 0.75rem;
   border-radius: 7px;
   cursor: pointer;
 }
-.median-toggle.on { color: var(--text); border-color: #64748b; }
+.median-toggle.on { color: var(--text); border-color: var(--text-3); }
 .median-toggle .median-dash {
   width: 16px;
   height: 0;
   border-top: 2px dashed #64748b;
   display: inline-block;
 }
-.add-country { margin-left: auto; }
+.add-country { min-width: 0; }
 .add-country select {
-  padding: 0.35rem 0.5rem;
+  height: 32px;
+  padding: 0 0.5rem;
   border-radius: 7px;
   border: 1px solid var(--border-2);
   font-size: 0.82rem;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  max-width: 260px;
+  max-width: 220px;
 }
 .add-country select:disabled { opacity: 0.5; cursor: not-allowed; }
-.export-grp { display: inline-flex; gap: 0.3rem; }
+.export-grp { display: inline-flex; gap: 0.3rem; margin-left: auto; }
 .export-grp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   border: 1px solid var(--border-2);
   background: var(--surface);
   color: var(--text-2);
   font-size: 0.8rem;
-  padding: 0.3rem 0.6rem;
+  height: 32px;
+  padding: 0 0.65rem;
   border-radius: 7px;
   cursor: pointer;
 }

@@ -1,6 +1,8 @@
 // Načtení a sdílení GeoJSON obrysů světa (singleton).
 //
-// Veřejný GeoJSON: feature.id = ISO-3166 alpha-3 kód, properties.name = název země.
+// GeoJSON z Natural Earth 1:50m (admin 0 countries), převedený skriptem: feature.id = ISO-3166
+// alpha-3 kód jako u World Bank (Kosovo = XKX, sporná území = "-99"), properties.name = název země.
+// Souřadnice zaokrouhlené na 0,01° (~1 km), při maxZoom 6 je to pod rozlišením pixelu.
 // Slouží k vykreslení mapy a k filtrování reálných zemí (vs. agregáty World Bank).
 //
 // Self-hostováno v /public (původně raw.githubusercontent.com) – servíruje se ze

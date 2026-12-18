@@ -99,44 +99,53 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 .csearch { position: relative; display: inline-flex; align-items: center; }
 .csearch-ico {
   position: absolute;
-  left: 0.5rem;
-  color: #94a3b8;
+  left: 0.6rem;
+  color: var(--text-muted);
   pointer-events: none;
 }
 .csearch input {
-  padding: 0.35rem 0.5rem 0.35rem 1.8rem;
-  border-radius: 6px;
-  border: none;
+  height: 34px;
+  padding: 0 0.6rem 0 2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-2);
+  background: var(--surface-2);
+  color: var(--text);
   font-size: 0.85rem;
-  width: 9.5rem;
+  width: 11rem;
   outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s, width 0.2s;
 }
-.csearch input:focus { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4); }
+.csearch input::placeholder { color: var(--text-muted); }
+.csearch input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); background: var(--surface); width: 13rem; }
 .csearch-list {
   position: absolute;
-  top: calc(100% + 0.3rem);
+  top: calc(100% + 6px);
   left: 0;
   right: 0;
+  min-width: 13rem;
   margin: 0;
-  padding: 0.25rem;
+  padding: 0.3rem;
   list-style: none;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-panel);
-  z-index: 1500;
-  max-height: 260px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  z-index: 2000;
+  max-height: 280px;
   overflow-y: auto;
 }
 .csearch-list li {
-  padding: 0.35rem 0.5rem;
-  border-radius: 5px;
-  font-size: 0.85rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.86rem;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.csearch-list li.active { background: var(--accent-soft); color: var(--accent-soft-text); }
+.csearch-list li.active { background: var(--surface-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .csearch input { transition: none; }
+}
 </style>

@@ -21,6 +21,8 @@ const BY_CONTINENT: Record<string, string[]> = {
     'XKX', 'LVA', 'LIE', 'LTU', 'LUX', 'MLT', 'MDA', 'MCO', 'MNE', 'NLD',
     'MKD', 'NOR', 'POL', 'PRT', 'ROU', 'RUS', 'SMR', 'SRB', 'SVK', 'SVN',
     'ESP', 'SWE', 'CHE', 'UKR', 'GBR', 'VAT',
+    // závislá území
+    'FRO', 'IMN', 'GGY', 'JEY', 'ALA',
   ],
   Asie: [
     'AFG', 'ARM', 'AZE', 'BHR', 'BGD', 'BTN', 'BRN', 'KHM', 'CHN', 'GEO',
@@ -28,6 +30,7 @@ const BY_CONTINENT: Record<string, string[]> = {
     'KGZ', 'LAO', 'LBN', 'MYS', 'MDV', 'MNG', 'MMR', 'NPL', 'PRK', 'OMN',
     'PAK', 'PSE', 'PHL', 'QAT', 'SAU', 'SGP', 'KOR', 'LKA', 'SYR', 'TWN',
     'TJK', 'THA', 'TLS', 'TUR', 'TKM', 'ARE', 'UZB', 'VNM', 'YEM',
+    'MAC',
   ],
   Afrika: [
     'DZA', 'AGO', 'BEN', 'BWA', 'BFA', 'BDI', 'CMR', 'CPV', 'CAF', 'TCD',
@@ -41,6 +44,9 @@ const BY_CONTINENT: Record<string, string[]> = {
     'ATG', 'BHS', 'BRB', 'BLZ', 'CAN', 'CRI', 'CUB', 'DMA', 'DOM', 'SLV',
     'GRL', 'GRD', 'GTM', 'HTI', 'HND', 'JAM', 'MEX', 'NIC', 'PAN', 'KNA',
     'LCA', 'VCT', 'TTO', 'USA',
+    // závislá území
+    'ABW', 'AIA', 'BLM', 'BMU', 'CUW', 'CYM', 'MAF', 'MSR', 'PRI', 'SPM',
+    'SXM', 'TCA', 'VGB', 'VIR',
   ],
   'Jižní Amerika': [
     'ARG', 'BOL', 'BRA', 'CHL', 'COL', 'ECU', 'GUY', 'PRY', 'PER', 'SUR',
@@ -49,6 +55,8 @@ const BY_CONTINENT: Record<string, string[]> = {
   Oceánie: [
     'AUS', 'FJI', 'KIR', 'MHL', 'FSM', 'NRU', 'NZL', 'PLW', 'PNG', 'WSM',
     'SLB', 'TON', 'TUV', 'VUT',
+    // závislá území
+    'ASM', 'COK', 'GUM', 'MNP', 'NCL', 'NFK', 'NIU', 'PCN', 'PYF', 'WLF',
   ],
 }
 

@@ -43,7 +43,7 @@ const corrText = computed(() => {
               {{ region === 'europe' ? t('scatter.subEurope') : t('scatter.subWorld') }}
             </div>
           </div>
-          <button class="modal-close" :title="t('chart.close')" @click="closeScatter()">✕</button>
+          <button class="ui-icon-btn bordered modal-close" :title="t('chart.close')" :aria-label="t('chart.close')" @click="closeScatter()"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg></button>
         </div>
 
         <div class="axis-pickers">
@@ -138,7 +138,7 @@ const corrText = computed(() => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(10, 12, 16, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,7 +149,8 @@ const corrText = computed(() => {
   background: var(--surface);
   color: var(--text);
   border-radius: 14px;
-  box-shadow: var(--shadow-panel);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--border);
   width: min(760px, 96vw);
   max-height: 94vh;
   overflow-y: auto;
@@ -158,10 +159,7 @@ const corrText = computed(() => {
 .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .modal-title { font-weight: 700; font-size: 1.05rem; }
 .modal-sub { font-size: 0.78rem; color: var(--text-3); margin-top: 0.15rem; }
-.modal-close {
-  border: none; background: var(--surface-3); color: var(--text-2);
-  width: 30px; height: 30px; border-radius: 8px; cursor: pointer; flex: 0 0 auto;
-}
+.modal-close { flex: 0 0 auto; }
 .axis-pickers { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0.9rem 0 0.4rem; }
 .axis-pick { display: flex; align-items: center; gap: 0.4rem; }
 .axis-tag {
@@ -179,7 +177,7 @@ const corrText = computed(() => {
   border: 1px solid var(--border-2); background: var(--surface); color: var(--text-3);
   font-size: 0.72rem; padding: 0.25rem 0.45rem; border-radius: 6px; cursor: pointer;
 }
-.log-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.log-btn.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .log-btn:disabled { opacity: 0.4; cursor: default; }
 .corr-badge {
   display: inline-block; margin: 0.3rem 0 0.2rem;

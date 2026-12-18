@@ -191,7 +191,11 @@ export function useChartModel() {
     const step = Math.max(1, Math.round((x1 - x0) / 7))
     const xticks: { yr: number; x: number }[] = []
     for (let yr = x0; yr <= x1; yr += step) xticks.push({ yr, x: sx(yr) })
-    if (xticks[xticks.length - 1]?.yr !== x1) xticks.push({ yr: x1, x: sx(x1) })
+    if (xticks[xticks.length - 1]?.yr !== x1) {
+      // poslední pravidelný popisek příliš blízko konci by se překrýval s koncovým rokem
+      if (xticks.length > 1 && x1 - xticks[xticks.length - 1].yr < step * 0.6) xticks.pop()
+      xticks.push({ yr: x1, x: sx(x1) })
+    }
 
     const main = series[0]
     const selPoint = main.coords.find((c) => c.year === s.selectedYear.value) ?? null

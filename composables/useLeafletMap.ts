@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css'
 import type { Ref } from 'vue'
 import { useWorldStats } from './useWorldStats'
 import { useGeo } from './useGeo'
-import { useColorScale } from './useColorScale'
+import { useColorScale, themeColors } from './useColorScale'
 import { loadIndicatorData } from './useStatsData'
 import { getIndicator } from './useIndicators'
 import { formatValue } from './useFormat'
@@ -30,9 +30,12 @@ function prefetchPopular(region: 'world' | 'europe', skipId: string) {
   else setTimeout(run, 1500)
 }
 
-const TILE_LIGHT = 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png'
-const TILE_DARK = 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
-const TILE_ATTR = '&copy; OpenStreetMap, &copy; CARTO | Data: World Bank, Eurostat'
+// Podkladové dlaždice Esri „Canvas" (světle / tmavě šedé) – bez API klíče.
+// Pozn.: CARTO basemaps od 2026 vyžadují API klíč (bez něj vrací dlaždici „API KEY REQUIRED").
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas'
+const TILE_LIGHT = `${ESRI}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`
+const TILE_DARK = `${ESRI}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`
+const TILE_ATTR = 'Tiles &copy; Esri | Data: World Bank, Eurostat'
 
 // Výřez mapy pro režim Evropa (přibližně kontinentální Evropa).
 const EUROPE_BOUNDS: [[number, number], [number, number]] = [
@@ -80,12 +83,24 @@ export function useLeafletMap(mapEl: Ref<HTMLElement | null>) {
     }
   }
 
+  /** Odsazení při přiblížení, aby země neskončila pod panelem / časovou osou. */
+  function focusPadding() {
+    const w = window.innerWidth
+    const h = window.innerHeight
+    if (w <= 760) {
+      // mobil: časová osa nahoře, panel jako spodní list (46vh)
+      return { paddingTopLeft: [20, 80] as [number, number], paddingBottomRight: [20, h * 0.46 + 20] as [number, number] }
+    }
+    const panelW = w <= 1000 ? 300 : 340
+    return { paddingTopLeft: [40, 40] as [number, number], paddingBottomRight: [panelW + 50, 110] as [number, number] }
+  }
+
   function focusOn(iso3: string | null) {
     if (!iso3 || !geoLayer || !map) return
     geoLayer.eachLayer((layer: any) => {
       if (layer.feature.id === iso3) {
         try {
-          map.fitBounds(layer.getBounds(), { maxZoom: 4, padding: [30, 30] })
+          map.fitBounds(layer.getBounds(), { maxZoom: 4, ...focusPadding() })
         } catch {}
       }
     })
@@ -107,7 +122,7 @@ export function useLeafletMap(mapEl: Ref<HTMLElement | null>) {
       },
       mouseover: (e: any) => {
         s.hoverIso.value = feature.id
-        e.target.setStyle({ weight: 2.5, color: '#0f172a' })
+        e.target.setStyle({ weight: 2, color: themeColors(s.darkMode.value).hover })
         e.target.bringToFront()
       },
       mouseout: (e: any) => {
@@ -132,10 +147,14 @@ export function useLeafletMap(mapEl: Ref<HTMLElement | null>) {
         [85, Infinity],
       ],
       maxBoundsViscosity: 1.0,
+      zoomControl: false,
+      attributionControl: false,
     })
+    L.control.zoom({ position: 'topleft' }).addTo(map)
+    L.control.attribution({ position: 'bottomleft' }).addTo(map)
     tileLayer = L.tileLayer(s.darkMode.value ? TILE_DARK : TILE_LIGHT, {
       attribution: TILE_ATTR,
-      subdomains: 'abcd',
+      maxNativeZoom: 16,
     }).addTo(map)
 
     try {
@@ -193,5 +212,8 @@ export function useLeafletMap(mapEl: Ref<HTMLElement | null>) {
   })
   watch(s.focusNonce, () => focusOn(s.selectedIso3.value))
   // přepnutí tmavého režimu → výměna mapových dlaždic
-  watch(s.darkMode, (dark) => tileLayer?.setUrl(dark ? TILE_DARK : TILE_LIGHT))
+  watch(s.darkMode, (dark) => {
+    tileLayer?.setUrl(dark ? TILE_DARK : TILE_LIGHT)
+    restyle() // obrysy a vybraná země mají barvy podle tématu
+  })
 }

@@ -18,15 +18,38 @@ export default {
     light: 'Light mode',
     sourceCode: 'Source code on GitHub',
     language: 'Language',
+    region: 'Region',
+  },
+
+  picker: {
+    search: 'Search statistics…',
+    nothing: 'No statistic matches your search.',
   },
 
   panel: {
+    statistic: 'Statistic',
+    expand: 'Expand panel',
+    collapse: 'Collapse panel',
+    tabDetail: 'Detail',
+    tabRanking: 'Ranking',
+    top: 'Best',
+    bottom: 'Worst',
+    fullRanking: 'Full ranking',
+    rankLabel: 'Rank',
+    rankOf: 'of {total}',
+    emptyTitle: 'Pick a country to compare',
+    emptyText1: 'Click a country on the map or find it in the ranking. Other countries are coloured by whether they are',
+    emptyBetter: 'better (blue)',
+    emptyOr: 'or',
+    emptyWorse: 'worse (orange)',
+    compareMedianWorld: 'Compare with world median',
+    compareMedianEurope: 'Compare with European median',
     referenceCountry: 'Reference country',
-    referenceMedian: 'Reference · median',
+    referenceMedian: 'Compared with median',
     medianWorld: 'World median',
     medianEurope: 'Europe median',
     perCapita: 'Show per capita',
-    chartTitle: 'Show trend over time',
+    chartTitle: 'Trend over time',
     cancelSelect: 'Clear country selection',
     cancelMedian: 'Cancel comparison with median',
     loading: 'Loading…',
@@ -36,15 +59,15 @@ export default {
     region: 'Region',
     income: 'Income group',
     dataFromYear: '(data from {year})',
-    medianHint: 'Green countries = better than median, red = worse.',
+    medianHint: 'Blue countries are better than the median, orange ones worse. The stronger the colour, the bigger the gap.',
     hintIntro:
-      'Click a country (it becomes the reference), or compare against the regional median. Other countries are coloured green (better) / red (worse).',
+      'Click a country (it becomes the reference), or compare against the regional median. Other countries are coloured blue (better) / orange (worse).',
     compareMedian: 'Compare with median',
     noDataYear:
       '{country} has no data for „{stat}" near {year}, so the map cannot be compared against it. Try another year.',
     noDataNone:
       '{country} has no data for „{stat}", so the map cannot be compared against it. Pick another country or statistic.',
-    staticNote: '⚠️ Average wage figures are rough estimates (net monthly wage, USD), not exact data.',
+    staticNote: 'Average wage figures are rough estimates (net monthly wage, USD), not exact data.',
   },
 
   legend: {
@@ -61,6 +84,8 @@ export default {
     median: 'median',
     selectedCountry: 'selected country',
     noData: 'no data',
+    titleValue: 'Colour by value',
+    titleCompare: 'Compared with: {ref}',
     valuesHint: 'Values in {unit}. Click a country to compare.',
   },
 
@@ -68,6 +93,9 @@ export default {
     play: 'Play trend over time',
     pause: 'Pause',
     staticNote: 'Rough estimate (no time series)',
+    prev: 'Previous year',
+    next: 'Next year',
+    label: 'Year',
   },
 
   ranking: {
@@ -81,6 +109,8 @@ export default {
     colRank: 'Rank',
     colCountry: 'Country',
     colContinent: 'Continent',
+    colValue: 'Value {year}',
+    footnote: '{n} countries with data · #1 = best',
   },
 
   chart: {
@@ -122,6 +152,7 @@ export default {
     text: 'We do not guarantee the accuracy or completeness of the data.',
     sources: 'Sources:',
     avgWage: 'Average wage is a rough estimate.',
+    tiles: 'map',
   },
 
   cont: {

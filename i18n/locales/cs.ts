@@ -18,15 +18,38 @@ export default {
     light: 'Světlý režim',
     sourceCode: 'Zdrojový kód na GitHubu',
     language: 'Jazyk',
+    region: 'Region',
+  },
+
+  picker: {
+    search: 'Hledat statistiku…',
+    nothing: 'Žádná statistika neodpovídá hledání.',
   },
 
   panel: {
+    statistic: 'Statistika',
+    expand: 'Rozbalit panel',
+    collapse: 'Sbalit panel',
+    tabDetail: 'Detail',
+    tabRanking: 'Žebříček',
+    top: 'Nejlepší',
+    bottom: 'Nejhorší',
+    fullRanking: 'Celý žebříček',
+    rankLabel: 'Pořadí',
+    rankOf: 'z {total}',
+    emptyTitle: 'Vyber zemi pro porovnání',
+    emptyText1: 'Klikni na zemi na mapě nebo ji najdi v žebříčku. Ostatní země se obarví podle toho, jestli jsou',
+    emptyBetter: 'lepší (modře)',
+    emptyOr: 'nebo',
+    emptyWorse: 'horší (oranžově)',
+    compareMedianWorld: 'Porovnat se světovým mediánem',
+    compareMedianEurope: 'Porovnat s evropským mediánem',
     referenceCountry: 'Referenční země',
-    referenceMedian: 'Reference · medián',
+    referenceMedian: 'Porovnání s mediánem',
     medianWorld: 'Medián světa',
     medianEurope: 'Medián Evropy',
     perCapita: 'Přepočítat na obyvatele',
-    chartTitle: 'Zobrazit vývoj v čase',
+    chartTitle: 'Vývoj v čase',
     cancelSelect: 'Zrušit výběr země',
     cancelMedian: 'Zrušit porovnání s mediánem',
     loading: 'Načítám…',
@@ -36,15 +59,15 @@ export default {
     region: 'Region',
     income: 'Příjmová skupina',
     dataFromYear: '(data z roku {year})',
-    medianHint: 'Země zelené = lepší než medián, červené = horší.',
+    medianHint: 'Modré země jsou lepší než medián, oranžové horší. Čím sytější barva, tím větší rozdíl.',
     hintIntro:
-      'Klikni na zemi (stane se referenční), nebo porovnej vůči mediánu regionu. Ostatní země se obarví zeleně (lepší) / červeně (horší).',
+      'Klikni na zemi (stane se referenční), nebo porovnej vůči mediánu regionu. Ostatní země se obarví modře (lepší) / oranžově (horší).',
     compareMedian: 'Porovnat s mediánem',
     noDataYear:
       '{country} nemá pro statistiku „{stat}" data poblíž roku {year}, takže mapu nelze podle ní porovnat. Zkus jiný rok.',
     noDataNone:
       '{country} nemá pro statistiku „{stat}" žádná data, takže mapu nelze podle ní porovnat. Vyber jinou zemi nebo statistiku.',
-    staticNote: '⚠️ Průměrná mzda jsou orientační odhady (čistá měsíční mzda, USD), ne přesná data.',
+    staticNote: 'Průměrná mzda jsou orientační odhady (čistá měsíční mzda, USD), ne přesná data.',
   },
 
   legend: {
@@ -61,6 +84,8 @@ export default {
     median: 'medián',
     selectedCountry: 'vybraná země',
     noData: 'bez dat',
+    titleValue: 'Barva podle hodnoty',
+    titleCompare: 'Porovnání vůči: {ref}',
     valuesHint: 'Hodnoty v {unit}. Klikni na zemi pro porovnání.',
   },
 
@@ -68,6 +93,9 @@ export default {
     play: 'Přehrát vývoj v čase',
     pause: 'Pozastavit',
     staticNote: 'Orientační odhad (bez časové řady)',
+    prev: 'Předchozí rok',
+    next: 'Další rok',
+    label: 'Rok',
   },
 
   ranking: {
@@ -81,6 +109,8 @@ export default {
     colRank: 'Pořadí',
     colCountry: 'Země',
     colContinent: 'Kontinent',
+    colValue: 'Hodnota {year}',
+    footnote: '{n} zemí s daty · #1 = nejlepší',
   },
 
   chart: {
@@ -122,6 +152,7 @@ export default {
     text: 'Za správnost a úplnost dat neručíme.',
     sources: 'Zdroje:',
     avgWage: 'Průměrná mzda je orientační odhad.',
+    tiles: 'mapa',
   },
 
   cont: {
